@@ -1,12 +1,17 @@
 package tds.practica_final;
 
-import junit.framework.TestCase;
-import tds.practica_final.modelo.Gasto;
-import tds.practica_final.modelo.Categoria;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.time.LocalDate;
 
-public class GastoTest extends TestCase {
+import org.junit.jupiter.api.Test;
 
+import tds.practica_final.modelo.Categoria;
+import tds.practica_final.modelo.Gasto;
+
+public class GastoTest {
+
+    @Test
     public void testCrearGastoConId() {
         LocalDate fecha = LocalDate.of(2026, 6, 15);
         Gasto gasto = new Gasto(1, "Supermercado", 45.50, fecha, "Alimentación", "Raquel");
@@ -19,6 +24,7 @@ public class GastoTest extends TestCase {
         assertEquals("Raquel", gasto.getPersona());
     }
 
+    @Test
     public void testCrearGastoSinId() {
         LocalDate fecha = LocalDate.now();
         Gasto gasto = new Gasto("Gasolina", 30.0, fecha, "Transporte", "Luis");
@@ -29,6 +35,7 @@ public class GastoTest extends TestCase {
         assertEquals("Transporte", gasto.getCategoria());
     }
 
+    @Test
     public void testModificarGastoSetters() {
         Gasto gasto = new Gasto("Cine", 10.0, LocalDate.now(), "Ocio", "María");
         
@@ -39,6 +46,7 @@ public class GastoTest extends TestCase {
         assertEquals("Cine y palomitas", gasto.getConcepto());
     }
 
+    @Test
     public void testCrearCategoria() {
         Categoria cat = new Categoria(1, "Transporte");
         assertEquals(1, cat.getId());
