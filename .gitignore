@@ -1,0 +1,9 @@
+# Ficheros compilados por Maven y Eclipse
+target/
+*.class
+
+# Base de datos local de SQLite
+*.db
+
+# Ficheros de log
+*.log
