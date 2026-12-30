@@ -7,31 +7,31 @@ public class Gasto {
     private String concepto;
     private double cantidad;
     private LocalDate fecha;
-    private String categoria;
-    private String persona; // Opcional: útil para cuentas compartidas
+    private Categoria categoria;
+    private Persona pagador; // Solo en cuentas compartidas; en un gasto personal es null
 
-    // Constructor completo
-    public Gasto(int id, String concepto, double cantidad, LocalDate fecha, String categoria, String persona) {
+    // Constructor completo (para los gastos que ya están en la base de datos)
+    public Gasto(int id, String concepto, double cantidad, LocalDate fecha, Categoria categoria, Persona pagador) {
         this.id = id;
-        this.concepto = concepto;
-        this.cantidad = cantidad;
-        this.fecha = fecha;
-        this.categoria = categoria;
-        this.persona = persona;
+        setConcepto(concepto);
+        setCantidad(cantidad);
+        setFecha(fecha);
+        setCategoria(categoria);
+        this.pagador = pagador;
     }
 
-    // Constructor sin ID (para cuando creamos un gasto nuevo antes de guardarlo en BD)
-    public Gasto(String concepto, double cantidad, LocalDate fecha, String categoria, String persona) {
-        this.id = -1;
-        this.concepto = concepto;
-        this.cantidad = cantidad;
-        this.fecha = fecha;
-        this.categoria = categoria;
-        this.persona = persona;
+    // Gasto nuevo de una cuenta compartida, todavía sin guardar
+    public Gasto(String concepto, double cantidad, LocalDate fecha, Categoria categoria, Persona pagador) {
+        this(-1, concepto, cantidad, fecha, categoria, pagador);
+    }
+
+    // Gasto personal nuevo, todavía sin guardar
+    public Gasto(String concepto, double cantidad, LocalDate fecha, Categoria categoria) {
+        this(concepto, cantidad, fecha, categoria, null);
     }
 
     // --- Getters y Setters ---
-    
+
     public int getId() {
         return id;
     }
@@ -44,7 +44,10 @@ public class Gasto {
         return concepto;
     }
 
-    public void setConcepto(String concepto) {
+    public final void setConcepto(String concepto) {
+        if (concepto == null) {
+            throw new IllegalArgumentException("El concepto no puede ser nulo");
+        }
         this.concepto = concepto;
     }
 
@@ -52,7 +55,10 @@ public class Gasto {
         return cantidad;
     }
 
-    public void setCantidad(double cantidad) {
+    public final void setCantidad(double cantidad) {
+        if (!Double.isFinite(cantidad) || cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que 0");
+        }
         this.cantidad = cantidad;
     }
 
@@ -60,24 +66,30 @@ public class Gasto {
         return fecha;
     }
 
-    public void setFecha(LocalDate fecha) {
+    public final void setFecha(LocalDate fecha) {
+        if (fecha == null) {
+            throw new IllegalArgumentException("La fecha es obligatoria");
+        }
         this.fecha = fecha;
     }
 
-    public String getCategoria() {
+    public Categoria getCategoria() {
         return categoria;
     }
 
-    public void setCategoria(String categoria) {
+    public final void setCategoria(Categoria categoria) {
+        if (categoria == null) {
+            throw new IllegalArgumentException("La categoría es obligatoria");
+        }
         this.categoria = categoria;
     }
 
-    public String getPersona() {
-        return persona;
+    public Persona getPagador() {
+        return pagador;
     }
 
-    public void setPersona(String persona) {
-        this.persona = persona;
+    public void setPagador(Persona pagador) {
+        this.pagador = pagador;
     }
 
     @Override
@@ -87,8 +99,8 @@ public class Gasto {
                 ", concepto='" + concepto + '\'' +
                 ", cantidad=" + cantidad +
                 ", fecha=" + fecha +
-                ", categoria='" + categoria + '\'' +
-                ", persona='" + persona + '\'' +
+                ", categoria=" + categoria +
+                ", pagador=" + pagador +
                 '}';
     }
 }
