@@ -65,6 +65,20 @@ class AlertaTest {
     }
 
     @Test
+    void redondeaElTotalACentimosAntesDeComprobarElLimite() {
+        Categoria categoria = new Categoria("Comida");
+        LocalDate fecha = LocalDate.of(2026, 12, 30);
+        Alerta alerta = new Alerta(100, new PeriodoMensual());
+        List<Gasto> gastos = List.of(
+                gasto(33.10, fecha, categoria),
+                gasto(33.20, fecha, categoria),
+                gasto(33.70, fecha, categoria));
+
+        assertEquals(100.00, alerta.calcularTotal(gastos, fecha));
+        assertTrue(alerta.comprobar(gastos, fecha).isEmpty());
+    }
+
+    @Test
     void validaLimiteYGastos() {
         assertThrows(IllegalArgumentException.class, () -> new Alerta(0, new PeriodoSemanal()));
 

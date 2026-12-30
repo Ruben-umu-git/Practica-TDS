@@ -1,5 +1,7 @@
 package tds.practica_final.modelo;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
@@ -69,18 +71,18 @@ public class Alerta {
         Objects.requireNonNull(gastos, "La lista de gastos es obligatoria");
         Objects.requireNonNull(fecha, "La fecha es obligatoria");
 
-        double total = 0;
-        for (Gasto gasto : gastos) {
-            Objects.requireNonNull(gasto, "La lista no puede contener gastos nulos");
-            if (estrategiaPeriodo.mismoPeriodo(gasto.getFecha(), fecha)
-                    && (categoria == null || categoria.equals(gasto.getCategoria()))) {
-                total += gasto.getCantidad();
-                if (!Double.isFinite(total)) {
-                    throw new IllegalArgumentException("El total calculado no es válido");
-                }
-            }
+        double total = gastos.stream()
+                .map(gasto -> Objects.requireNonNull(gasto, "La lista no puede contener gastos nulos"))
+                .filter(gasto -> estrategiaPeriodo.mismoPeriodo(gasto.getFecha(), fecha))
+                .filter(gasto -> categoria == null || categoria.equals(gasto.getCategoria()))
+                .mapToDouble(Gasto::getCantidad)
+                .sum();
+        if (!Double.isFinite(total)) {
+            throw new IllegalArgumentException("El total calculado no es válido");
         }
-        return total;
+
+        // redondea a céntimos antes de comparar el total con el límite.
+        return BigDecimal.valueOf(total).setScale(2, RoundingMode.HALF_UP).doubleValue();
     }
 
     public Optional<Notificacion> comprobar(List<Gasto> gastos, LocalDate fecha) {
