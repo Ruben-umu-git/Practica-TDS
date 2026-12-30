@@ -32,6 +32,7 @@ public class GastoTest {
         Gasto gasto = new Gasto("Gasolina", 30.0, fecha, new Categoria("Transporte"));        
         assertEquals(-1, gasto.getId());
         assertEquals("Gasolina", gasto.getConcepto());
+        assertEquals(30.0, gasto.getCantidad());
         assertEquals(new Categoria("Transporte"), gasto.getCategoria());
         assertNull(gasto.getPagador());
     }
