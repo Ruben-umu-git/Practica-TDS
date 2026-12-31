@@ -14,5 +14,5 @@ No se distinguen mayúsculas, para que "Ocio" y "ocio" no sean dos categorías d
 
 ### La base de datos se abre desde una sola clase
 
-"BoseDatosSQLite" crea las tablas y abre las conexiones, y los repositorios la reciben en su construcotr. En las pruebas se le pasa un fichero temporal, para no tocar los datos del usuario.
+"BaseDatosSQLite" crea las tablas y abre las conexiones, y los repositorios la reciben en su constructor. En las pruebas se le pasa un fichero temporal, para no tocar los datos del usuario.
 
