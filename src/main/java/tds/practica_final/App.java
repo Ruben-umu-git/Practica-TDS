@@ -21,6 +21,9 @@ public class App extends Application {
         // Crear la escena con el contenedor
         Scene scene = new Scene(root, 300, 200);
 
+        // Asignar configuracion
+        Configuracion.setInstancia(new ConfiguracionSQLiteImpl());
+        
         // Configurar la ventana principal (Stage)
         primaryStage.setTitle("Mi primera ventana en JavaFX");
         primaryStage.setScene(scene);
