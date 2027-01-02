@@ -2,6 +2,19 @@
 
 ## Gastos y categorías
 
+### Categorías
+
+**Como usuario, quiero tener unas categorías ya creadas para poder clasificar mis gastos desde el primer día.**
+
+- La primera vez que se abre la aplicación aparecen Alimentación, Transporte, Entretenimiento, Vivienda, Salud y Otros.
+- Al volver a abrirla no se duplican.
+
+**Como usuario, quiero crear mis propias categorías para organizar los gastos a mi manera.**
+
+- La categoría nueva sigue ahí al cerrar y volver a abrir la aplicación.
+- No se puede crear una categoría sin nombre.
+- No se puede crear una que ya existe, aunque cambien las mayúsculas: "Ocio" y "ocio" son lo mismo.
+
 ## Cuentas compartidas e importación
 
 ## Alertas, filtros y gráficas
