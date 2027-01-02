@@ -2,7 +2,33 @@
 
 ## Arquitectura de la aplicación
 
+La aplicación sigue el patrón MVC y separa el código en cuatro partes. Cada una tiene un solo trabajo:
+
+- **Vistas:** son las ventanas y la lçinea de comandos. Recogen lo que escribe el usuario y muestran los resultadosm, pero no cambian los datos directamente.
+- **Modelo:** son las clases que representan el problema, como "Gasto", "Categoria" o "CuentaCompartida". Comprueban sus datos y hacen sus propios cálculos.
+- **Repositorios:** guardan y recuperan los datos. Son los únicos que contienen SQL.
+
+Por ejemplo, al registrar un gasto, la vista llama a "ControladorGastos", que crea el "Gasto""y se lo pasa a "GastoRepository" para que lo guarde.
+
+### Paquetes
+
+| Paquete | Qué contiene |
+|---|---|
+| `tds.practica_final` | `App` y `Configuracion` |
+| `tds.practica_final.controladores` | Los controladores |
+| `tds.practica_final.modelo` | Las clases del dominio |
+| `tds.practica_final.adapters.repository` | Los repositorios y `BaseDatosSQLite` |
+| `tds.practica_final.adapters.importador` | El importador de ficheros |
+
 ## Decisiones de diseño
+
+### Configuracion crea los repositorios y los controladores
+
+Así todas las vistas usan los mismos controladores. `Configuracion` es abstracta, y `ConfiguracionSQLiteImpl` es la única que sabe que se usa SQLite. Para guardar los datos de otra forma bastaría con crear otra subclase y otros repositorios.
+
+### Los controladores solo conocen las interfaces de los repositorios
+
+`ControladorGastos` recibe un `GastoRepository` y un `CategoriaRepository` en su constructor. No sabe si detrás hay una base de datos, así que se puede cambiar sin tocar el controlador.
 
 ### Categoría y Persona se comparan por su nombre
 

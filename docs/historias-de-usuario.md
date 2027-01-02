@@ -2,6 +2,22 @@
 
 ## Gastos y categorías
 
+### Gastos
+
+**Como usuario, quiero registrar un gasto con su cantidad, fecha y categoría para saber en qué me gasto el dinero.**
+
+- El gasto sigue ahí al cerrar y volver a abrir la aplicación.
+- No se puede registrar si la cantidad no es mayor que 0 o si falta la fecha o la categoría
+
+**Como usuario, quiero borrar un gasto para quitar los que ya no me sierven.**
+
+- El gasto deja de aparecer y no vuelve al abrir otra vez la aplicación.
+
+**Como usuario, quiero ver la lista de mis gastos para consultarlos cuando quiera.**
+
+- Aparecen primero los más recientes.
+- Solo salen los gastos personales, no los de las cuentas compartidas.
+
 ### Categorías
 
 **Como usuario, quiero tener unas categorías ya creadas para poder clasificar mis gastos desde el primer día.**
