@@ -18,16 +18,13 @@ public class BaseDatosSQLite {
                 nombre TEXT NOT NULL UNIQUE COLLATE NOCASE
             )""";
 
-    // pagador y cuenta_id son NULL en los gastos personales
     private static final String TABLA_GASTOS = """
             CREATE TABLE IF NOT EXISTS gastos (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 concepto TEXT NOT NULL,
                 cantidad REAL NOT NULL,
                 fecha TEXT NOT NULL,
-                categoria_id INTEGER NOT NULL REFERENCES categorias(id),
-                pagador TEXT,
-                cuenta_id INTEGER
+                categoria_id INTEGER NOT NULL REFERENCES categorias(id)
             )""";
 
     private final String url;
